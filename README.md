@@ -60,24 +60,22 @@ mvn spring-boot:run
 
 Bez zmiennych środowiskowych serwis bierze wartości domyślne z `application.yml` (localhost). Klucz Stripe można podać tak: `STRIPE_SECRET_KEY=sk_test_... mvn spring-boot:run`.
 
-Test bez n8n: w RabbitMQ (Queues → `orders_approved` → Publish message) wysłać
-
-```json
-{"order_id": 1, "order_name": "S00001", "amount": 12400.0, "email": "client@example.com"}
-```
+Test bez n8n: w RabbitMQ (Queues → `orders_approved` → Publish message) wysłać `{"order_id": 1}` (id istniejącego zamówienia w Odoo).
 
 ## Format wiadomości
 
-Kolejki `orders_approved` i `payment_links`, prosty JSON:
+Kolejki `orders_approved` (n8n → Java) i `payment_links` (Java → n8n), prosty JSON:
 
 ```json
-{"order_id": 42, "order_name": "S00042", "amount": 12400.0, "email": "client@example.com", "payment_link": "https://checkout.stripe.com/..."}
+{"order_id": 42, "order_name": "S00042", "amount": 12400.0, "email": "client@example.com", "payment_link": "https://checkout.stripe.com/...", "status": "LINK_CREATED"}
 ```
+
+Dokładny opis pól, obsługa błędów i raport REST: [payment-service/README.md](payment-service/README.md).
 
 ## Do zrobienia
 
-- [ ] `OdooClient`: XML-RPC `authenticate`, `searchRead`, `write` (na razie zaślepka)
-- [ ] `/api/orders/report`: pobierać dane z Odoo (na razie zera)
+- [x] `OdooClient`: XML-RPC `authenticate`, `searchRead`, `write`
+- [x] `/api/orders/report`: dane z Odoo
 - [ ] Pola `x_approval` i `x_payment_link` w Odoo
 - [ ] Workflow w n8n i ich eksport do `n8n/workflows/`
 
