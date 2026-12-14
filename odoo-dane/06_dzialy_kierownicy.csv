@@ -1,0 +1,5 @@
+id,manager_id/id
+dzial_zarzad,prac_dyrektor
+dzial_sprzedaz,prac_kierownik
+dzial_magazyn,prac_magazynier
+dzial_ksiegowosc,prac_ksiegowa

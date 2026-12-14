@@ -1,0 +1,11 @@
+product_id,location_id/id,inventory_quantity
+OL-001,stock.stock_location_stock,40
+OL-002,stock.stock_location_stock,24
+OL-003,stock.stock_location_stock,60
+OZ-001,stock.stock_location_stock,48
+OZ-002,stock.stock_location_stock,20
+OZ-003,stock.stock_location_stock,16
+OC-001,stock.stock_location_stock,32
+OC-002,stock.stock_location_stock,28
+FS-001,stock.stock_location_stock,40
+FA-001,stock.stock_location_stock,16
