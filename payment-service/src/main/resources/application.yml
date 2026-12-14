@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payment-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: 5672
+    username: ${RABBITMQ_USER:guma}
+    password: ${RABBITMQ_PASSWORD:guma}
+
+guma:
+  queues:
+    orders-approved: orders_approved
+    payment-links: payment_links
+  odoo:
+    url: ${ODOO_URL:http://localhost:8069}
+    db: ${ODOO_DB:guma}
+    user: ${ODOO_USER:admin}
+    password: ${ODOO_PASSWORD:admin}
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:sk_test_REPLACE_ME}
+    success-url: https://example.com/ok

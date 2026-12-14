@@ -1,0 +1,16 @@
+# Sekrety
+.env
+
+# Java / Maven
+target/
+*.class
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Kopie zapasowe Odoo są duże, trzymamy je osobno we wspólnym folderze
+odoo-backup/*.zip

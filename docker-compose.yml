@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18.0
+    depends_on: [db]
+    ports: ["8069:8069"]
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports: ["5672:5672", "15672:15672"]
+    environment:
+      # Użytkownik guest działa tylko z localhost, więc ustawiamy własnego
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guma}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-guma}
+
+  n8n:
+    image: n8nio/n8n
+    ports: ["5678:5678"]
+    environment:
+      GENERIC_TIMEZONE: Europe/Warsaw
+      TZ: Europe/Warsaw
+    volumes:
+      - n8n-data:/home/node/.n8n
+      - ./n8n/workflows:/workflows
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]
+
+  payment-service:
+    build: ./payment-service
+    env_file: .env
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      ODOO_URL: http://odoo:8069
+    ports: ["8080:8080"]
+    depends_on: [rabbitmq, odoo]
+    restart: on-failure
+
+volumes:
+  db-data:
+  odoo-data:
+  n8n-data:
