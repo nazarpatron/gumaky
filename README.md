@@ -10,7 +10,7 @@ Proces: sprzedawca tworzy zamówienie w Odoo → n8n je zatwierdza (albo pyta ki
 |---|---|
 | `docker-compose.yml` | Wszystkie usługi: Postgres, Odoo, RabbitMQ, n8n, Mailpit, serwis Java |
 | `payment-service/` | Java 21 + Spring Boot: nasłuchuje `orders_approved`, Stripe, zapis w Odoo, raport REST |
-| `n8n/workflows/` | Workflow wyeksportowane z n8n (JSON) |
+| `n8n/` | Workflow n8n (JSON) i instrukcja importu: [`n8n/README.md`](n8n/README.md) |
 | `addons/` | Własne moduły Odoo (na razie puste, pola dodajemy w trybie deweloperskim) |
 | `odoo-backup/` | Kopia zapasowa bazy Odoo (plików zip nie commitujemy) |
 | `.env.example` | Szablon zmiennych środowiskowych |
