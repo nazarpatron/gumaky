@@ -1,0 +1,7 @@
+id,name,job_title,department_id/id,parent_id/id,work_email,work_phone
+prac_dyrektor,Marek Wiśniewski,Dyrektor,dzial_zarzad,,m.wisniewski@guma.example,+48 61 123 45 60
+prac_kierownik,Katarzyna Lewandowska,Kierownik sprzedaży,dzial_sprzedaz,prac_dyrektor,kierownik@guma.example,+48 61 123 45 61
+prac_sprzedawca1,Piotr Wójcik,Sprzedawca,dzial_sprzedaz,prac_kierownik,sprzedawca@guma.example,+48 61 123 45 62
+prac_sprzedawca2,Agnieszka Kamińska,Sprzedawca,dzial_sprzedaz,prac_kierownik,a.kaminska@guma.example,+48 61 123 45 63
+prac_magazynier,Tomasz Zieliński,Magazynier,dzial_magazyn,prac_dyrektor,magazyn@guma.example,+48 61 123 45 64
+prac_ksiegowa,Monika Szymańska,Księgowa,dzial_ksiegowosc,prac_dyrektor,ksiegowosc@guma.example,+48 61 123 45 65

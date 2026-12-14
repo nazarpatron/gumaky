@@ -1,0 +1,11 @@
+id,name,default_code,type,is_storable,categ_id/id,list_price,standard_price,sale_ok,purchase_ok,description_sale
+prod_ol_205_55_16,Opona letnia Michelin Primacy 4 205/55 R16 91V,OL-001,consu,True,kat_opony_letnie,420.00,310.00,True,True,Opona letnia do samochodów osobowych klasy kompakt
+prod_ol_225_45_17,Opona letnia Continental PremiumContact 7 225/45 R17 94Y,OL-002,consu,True,kat_opony_letnie,560.00,415.00,True,True,Opona letnia do samochodów klasy średniej
+prod_ol_195_65_15,Opona letnia Dębica Presto HP2 195/65 R15 91H,OL-003,consu,True,kat_opony_letnie,250.00,175.00,True,True,Ekonomiczna opona letnia
+prod_oz_205_55_16,Opona zimowa Goodyear UltraGrip 9+ 205/55 R16 91H,OZ-001,consu,True,kat_opony_zimowe,450.00,330.00,True,True,Opona zimowa do samochodów osobowych
+prod_oz_225_45_17,Opona zimowa Bridgestone Blizzak LM005 225/45 R17 94V,OZ-002,consu,True,kat_opony_zimowe,620.00,460.00,True,True,Opona zimowa do samochodów klasy średniej
+prod_oz_215_65_16c,Opona zimowa dostawcza Nokian Snowproof C 215/65 R16C 109/107R,OZ-003,consu,True,kat_opony_zimowe,540.00,395.00,True,True,Opona zimowa do samochodów dostawczych
+prod_oc_205_55_16,Opona całoroczna Michelin CrossClimate 2 205/55 R16 91H,OC-001,consu,True,kat_opony_caloroczne,480.00,355.00,True,True,Opona całoroczna do samochodów osobowych
+prod_oc_195_65_15,Opona całoroczna Kleber Quadraxer 3 195/65 R15 91H,OC-002,consu,True,kat_opony_caloroczne,330.00,240.00,True,True,Ekonomiczna opona całoroczna
+prod_fs_16,Felga stalowa 6.5x16 5x112 ET46,FS-001,consu,True,kat_felgi,180.00,120.00,True,True,Felga stalowa do aut grupy VW
+prod_fa_17,Felga aluminiowa 7.5x17 5x112 ET45 srebrna,FA-001,consu,True,kat_felgi,690.00,480.00,True,True,Felga aluminiowa do aut grupy VW
