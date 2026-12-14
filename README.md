@@ -11,6 +11,7 @@ Proces: sprzedawca tworzy zamówienie w Odoo → n8n je zatwierdza (albo pyta ki
 | `docker-compose.yml` | Wszystkie usługi: Postgres, Odoo, RabbitMQ, n8n, Mailpit, serwis Java |
 | `payment-service/` | Java 21 + Spring Boot: nasłuchuje `orders_approved`, Stripe, zapis w Odoo, raport REST |
 | `n8n/workflows/` | Workflow wyeksportowane z n8n (JSON) |
+| `odoo-dane/` | Dane firmy Guma (CSV do importu) i instrukcja konfiguracji Odoo, w tym własne pola |
 | `addons/` | Własne moduły Odoo (na razie puste, pola dodajemy w trybie deweloperskim) |
 | `odoo-backup/` | Kopia zapasowa bazy Odoo (plików zip nie commitujemy) |
 | `.env.example` | Szablon zmiennych środowiskowych |
@@ -41,7 +42,7 @@ Zatrzymanie: `docker compose down`. Usunięcie także wszystkich danych: `docker
 
 ## Konfiguracja po pierwszym uruchomieniu
 
-1. **Odoo**: utworzyć bazę o nazwie jak `ODOO_DB` w `.env` (domyślnie `guma`), login i hasło jak `ODOO_USER` / `ODOO_PASSWORD`.
+1. **Odoo**: utworzyć bazę o nazwie jak `ODOO_DB` w `.env` (domyślnie `guma`), login i hasło jak `ODOO_USER` / `ODOO_PASSWORD`, język polski, kraj Polska, bez danych demo. Potem aplikacje, dane firmy, użytkownicy i pola `x_approval` / `x_payment_link` według [odoo-dane/README.md](odoo-dane/README.md).
 2. **n8n → RabbitMQ**: host `rabbitmq`, port `5672`, login/hasło z `.env`.
 3. **n8n → Odoo**: URL `http://odoo:8069`.
 4. **n8n → poczta (SMTP)**: host `mailpit`, port `1025`, bez SSL i bez hasła.

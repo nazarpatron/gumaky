@@ -1,0 +1,2 @@
+id,name,street,zip,city,country_id/id,vat,company_registry,phone,email,website,currency_id/id
+base.main_company,Guma Sp. z o.o.,ul. Gumowa 15,60-101,Poznań,base.pl,PL7781234505,0000123456,+48 61 123 45 67,biuro@guma.example,https://guma.example,base.PLN

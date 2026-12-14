@@ -1,0 +1,8 @@
+id,name,is_company,street,zip,city,country_id/id,vat,email,phone,customer_rank,supplier_rank
+klient_taxi,Taxi Poznań Sp. z o.o.,True,ul. Dworcowa 4,60-102,Poznań,base.pl,PL5259876507,zamowienia@taxi-poznan.example,+48 61 222 11 00,1,0
+klient_auto_serwis,Auto-Serwis Kowalczyk,True,ul. Warsztatowa 8,62-020,Swarzędz,base.pl,PL8943217616,serwis@kowalczyk.example,+48 61 333 22 11,1,0
+klient_trans_bud,TransBud Logistyka Sp. z o.o.,True,ul. Magazynowa 21,62-080,Tarnowo Podgórne,base.pl,PL6314567801,flota@transbud.example,+48 61 444 33 22,1,0
+klient_jan_nowak,Jan Nowak,False,ul. Kwiatowa 3/5,60-201,Poznań,base.pl,,jan.nowak@poczta.example,+48 600 100 200,1,0
+klient_ewa_zielinska,Ewa Zielińska,False,os. Lecha 12/40,61-293,Poznań,base.pl,,ewa.zielinska@poczta.example,+48 600 300 400,1,0
+dostawca_oponex,Oponex Hurt Sp. z o.o.,True,ul. Przemysłowa 50,90-001,Łódź,base.pl,PL9512468107,hurt@oponex.example,+48 42 555 66 77,0,1
+dostawca_felgpol,FelgPol S.A.,True,ul. Fabryczna 7,40-001,Katowice,base.pl,PL5831029405,sprzedaz@felgpol.example,+48 32 777 88 99,0,1

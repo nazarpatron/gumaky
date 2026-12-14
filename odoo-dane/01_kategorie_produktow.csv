@@ -1,0 +1,6 @@
+id,name,parent_id/id
+kat_opony,Opony,product.product_category_all
+kat_opony_letnie,Opony letnie,kat_opony
+kat_opony_zimowe,Opony zimowe,kat_opony
+kat_opony_caloroczne,Opony całoroczne,kat_opony
+kat_felgi,Felgi,product.product_category_all
