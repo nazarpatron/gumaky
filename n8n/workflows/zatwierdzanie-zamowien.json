@@ -1,0 +1,477 @@
+{
+  "name": "Guma: zatwierdzanie zamówień",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "d129e48b-dcb1-4e93-8193-4118d37437bf",
+      "name": "Co minutę",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "sale.order",
+        "operation": "getAll",
+        "limit": 1,
+        "options": {
+          "fieldsList": [
+            "name",
+            "amount_total",
+            "partner_id",
+            "x_approval"
+          ]
+        },
+        "filterRequest": {
+          "filter": [
+            {
+              "fieldName": "x_approval",
+              "operator": "equal",
+              "value": "pending"
+            }
+          ]
+        }
+      },
+      "id": "28160a15-9afd-408d-a53d-7d8738e46f4b",
+      "name": "Pobierz zamówienie do zatwierdzenia",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "odooApi": {
+          "id": "gumaOdoo00000001",
+          "name": "Odoo Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "res.partner",
+        "operation": "get",
+        "customResourceId": "={{ $json.partner_id[0] }}",
+        "options": {
+          "fieldsList": [
+            "name",
+            "email"
+          ]
+        }
+      },
+      "id": "323f1efb-9fdf-4ae3-bf92-7f3592d4b2e1",
+      "name": "Pobierz dane klienta",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "odooApi": {
+          "id": "gumaOdoo00000001",
+          "name": "Odoo Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92b3a364-738a-4a19-b280-7181071cfea7",
+              "leftValue": "={{ $('Pobierz zamówienie do zatwierdzenia').item.json.amount_total }}",
+              "rightValue": 5000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "6b0daca0-c30f-4b2d-b062-451631f80b9b",
+      "name": "Kwota powyżej 5000 PLN?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "sale.order",
+        "operation": "update",
+        "customResourceId": "={{ $('Pobierz zamówienie do zatwierdzenia').item.json.id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "x_approval",
+              "fieldValue": "manager"
+            }
+          ]
+        }
+      },
+      "id": "163e98e2-be12-4ad5-9dc0-7b5dc33b1a59",
+      "name": "Status: czeka na kierownika",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        880,
+        180
+      ],
+      "credentials": {
+        "odooApi": {
+          "id": "gumaOdoo00000001",
+          "name": "Odoo Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "fromEmail": "system@guma.pl",
+        "toEmail": "kierownik@guma.pl",
+        "subject": "=Zatwierdź zamówienie {{ $('Pobierz zamówienie do zatwierdzenia').item.json.name }}",
+        "message": "=Zamówienie {{ $('Pobierz zamówienie do zatwierdzenia').item.json.name }} czeka na zatwierdzenie.\n\nKlient: {{ $('Pobierz dane klienta').item.json.name }} ({{ $('Pobierz dane klienta').item.json.email }})\nKwota: {{ $('Pobierz zamówienie do zatwierdzenia').item.json.amount_total }} PLN\n\nKwota przekracza 5000 PLN, dlatego zamówienie wymaga decyzji kierownika.\nZamówienie w Odoo: http://localhost:8069/odoo/sales/{{ $('Pobierz zamówienie do zatwierdzenia').item.json.id }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Zatwierdź",
+            "disapproveLabel": "Odrzuć"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e0f515da-0c8b-4732-900f-9253659e7a59",
+      "name": "E-mail do kierownika",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        180
+      ],
+      "webhookId": "6d76bedd-33ce-4f24-87c6-dd05fde71a07",
+      "credentials": {
+        "smtp": {
+          "id": "gumaMailpit00001",
+          "name": "Mailpit SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "91c53092-58ee-41b7-ac77-688dd9b25cc2",
+              "leftValue": "={{ $json.data.approved }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "e4dc238d-8c77-45a8-9cf2-a691a275a9a9",
+      "name": "Kierownik zatwierdził?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "sale.order",
+        "operation": "update",
+        "customResourceId": "={{ $('Pobierz zamówienie do zatwierdzenia').item.json.id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "x_approval",
+              "fieldValue": "rejected"
+            }
+          ]
+        }
+      },
+      "id": "f290b4ac-81ed-4731-988b-0b18165a35d9",
+      "name": "Status: odrzucone",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        300
+      ],
+      "credentials": {
+        "odooApi": {
+          "id": "gumaOdoo00000001",
+          "name": "Odoo Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "sale.order",
+        "operation": "update",
+        "customResourceId": "={{ $('Pobierz zamówienie do zatwierdzenia').item.json.id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "x_approval",
+              "fieldValue": "approved"
+            }
+          ]
+        }
+      },
+      "id": "4e05b65e-f2b8-4306-8e76-6486ae721ee1",
+      "name": "Status: zatwierdzone",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        60
+      ],
+      "credentials": {
+        "odooApi": {
+          "id": "gumaOdoo00000001",
+          "name": "Odoo Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "queue": "orders_approved",
+        "sendInputData": false,
+        "message": "={{ JSON.stringify({ order_id: $('Pobierz zamówienie do zatwierdzenia').item.json.id, order_name: $('Pobierz zamówienie do zatwierdzenia').item.json.name, amount: $('Pobierz zamówienie do zatwierdzenia').item.json.amount_total, email: $('Pobierz dane klienta').item.json.email }) }}",
+        "options": {}
+      },
+      "id": "bf319bed-2ec4-484d-8a44-5510242ffa62",
+      "name": "Wyślij do kolejki orders_approved",
+      "type": "n8n-nodes-base.rabbitmq",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        60
+      ],
+      "credentials": {
+        "rabbitmq": {
+          "id": "gumaRabbit000001",
+          "name": "RabbitMQ Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "sale.order",
+        "operation": "update",
+        "customResourceId": "={{ $('Pobierz zamówienie do zatwierdzenia').item.json.id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "x_approval",
+              "fieldValue": "approved"
+            }
+          ]
+        }
+      },
+      "id": "c322906a-1149-433a-949c-0a5671ccf5cf",
+      "name": "Status: zatwierdzone automatycznie",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        880,
+        420
+      ],
+      "credentials": {
+        "odooApi": {
+          "id": "gumaOdoo00000001",
+          "name": "Odoo Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Zatwierdzanie zamówień\nCo minutę bierzemy **jedno** zamówienie ze statusem *Do zatwierdzenia* (`x_approval = pending`).\n\n- do 5000 PLN: zatwierdzenie automatyczne\n- powyżej 5000 PLN: e-mail do kierownika z przyciskami *Zatwierdź* / *Odrzuć*\n\nZatwierdzone zamówienie trafia do kolejki RabbitMQ `orders_approved` (dalej serwis Java i Stripe).",
+        "width": 640,
+        "height": 260
+      },
+      "id": "a9dd784e-b0d1-4089-93b3-fa8e44e08d34",
+      "name": "Notatka -40",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -60
+      ]
+    }
+  ],
+  "connections": {
+    "Co minutę": {
+      "main": [
+        [
+          {
+            "node": "Pobierz zamówienie do zatwierdzenia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pobierz zamówienie do zatwierdzenia": {
+      "main": [
+        [
+          {
+            "node": "Pobierz dane klienta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pobierz dane klienta": {
+      "main": [
+        [
+          {
+            "node": "Kwota powyżej 5000 PLN?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kwota powyżej 5000 PLN?": {
+      "main": [
+        [
+          {
+            "node": "Status: czeka na kierownika",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Status: zatwierdzone automatycznie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status: czeka na kierownika": {
+      "main": [
+        [
+          {
+            "node": "E-mail do kierownika",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-mail do kierownika": {
+      "main": [
+        [
+          {
+            "node": "Kierownik zatwierdził?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kierownik zatwierdził?": {
+      "main": [
+        [
+          {
+            "node": "Status: zatwierdzone",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Status: odrzucone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status: zatwierdzone": {
+      "main": [
+        [
+          {
+            "node": "Wyślij do kolejki orders_approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status: zatwierdzone automatycznie": {
+      "main": [
+        [
+          {
+            "node": "Wyślij do kolejki orders_approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Warsaw"
+  },
+  "pinData": {},
+  "active": false,
+  "id": "gumaZatwierdz001",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

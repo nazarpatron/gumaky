@@ -1,0 +1,95 @@
+{
+  "name": "Guma: link do płatności dla klienta",
+  "nodes": [
+    {
+      "parameters": {
+        "queue": "payment_links",
+        "options": {
+          "jsonParseBody": true,
+          "onlyContent": true,
+          "assertQueue": true,
+          "durable": true
+        }
+      },
+      "id": "d062e3e8-cd8e-4439-8152-37d7f84c24f8",
+      "name": "Nowy link do płatności",
+      "type": "n8n-nodes-base.rabbitmqTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "credentials": {
+        "rabbitmq": {
+          "id": "gumaRabbit000001",
+          "name": "RabbitMQ Guma"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "sklep@guma.pl",
+        "toEmail": "={{ $json.email }}",
+        "subject": "=Guma: płatność za zamówienie {{ $json.order_name }}",
+        "html": "=<p>Dzień dobry,</p><p>Twoje zamówienie <b>{{ $json.order_name }}</b> na kwotę <b>{{ $json.amount }} PLN</b> zostało zatwierdzone.</p><p>Prosimy o opłacenie zamówienia:</p><p><a href=\"{{ $json.payment_link }}\" style=\"background:#1f6feb;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none\">Zapłać teraz</a></p><p>Jeśli przycisk nie działa, skopiuj link: {{ $json.payment_link }}</p><p>Pozdrawiamy,<br>Sklep z oponami Guma</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "ef6e0b64-0b64-4ee6-94aa-699d471258fc",
+      "name": "E-mail do klienta z linkiem",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "0c2ba9f2-d4e1-418a-a2a3-46f08ae81549",
+      "credentials": {
+        "smtp": {
+          "id": "gumaMailpit00001",
+          "name": "Mailpit SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Wysyłka linku do płatności\nSerwis Java tworzy link w Stripe i wysyła wiadomość do kolejki `payment_links`.\nTen workflow odbiera ją i wysyła klientowi e-mail (Mailpit: http://localhost:8025).",
+        "width": 520,
+        "height": 220
+      },
+      "id": "dfe33ef8-1380-4580-a2ad-b0482db5b501",
+      "name": "Notatka -40",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Nowy link do płatności": {
+      "main": [
+        [
+          {
+            "node": "E-mail do klienta z linkiem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Warsaw"
+  },
+  "pinData": {},
+  "active": false,
+  "id": "gumaPlatnosc0001",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
